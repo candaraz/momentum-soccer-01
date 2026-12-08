@@ -24,10 +24,12 @@ into space, beating the press — instead of chasing the ball.
   sprinting is a choice. The stamina bar sits under your player.
 - **Shoot** with X. The shot rises off the grass, the keeper dives, and the
   crowd jumps when the ball crosses the line.
-- **Pressing**: the two nearest defenders close down the ball carrier, and a
-  sustained press wins the ball back. Blue does the same to you.
-- A match lasts 2 real minutes, played as 90 match minutes. Full time shows the
-  final score; press R to play again.
+- **Pressing**: the two nearest defenders close down the ball carrier — a red
+  PRESS tag marks them — and a sustained press wins the ball back. Blue does
+  the same to you.
+- A match lasts 2 real minutes, played as 90 match minutes. Goals join the
+  event ticker under the pitch; full time shows the final score; press R to
+  play again.
 
 The scoreboard shows both teams, the score and the match clock; the tactics
 strip under the pitch shows live passing, pressing, shooting and stamina numbers.

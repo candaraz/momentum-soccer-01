@@ -23,6 +23,7 @@ export function createMatch() {
     crowdExcite: 0,
     confetti: [],
     trails: [],
+    events: [],
     ball: { x: PITCH_W / 2, y: PITCH_H / 2, z: 0, vx: 0, vy: 0, vz: 0, owner: null, pass: null, shot: false, shotTeam: null, trail: [], looseT: 0 },
     players: [],
     stats: { passesAttempted: 0, passesCompleted: 0, pressesWon: 0, shots: 0 },
@@ -73,7 +74,7 @@ export function resetKickoff(state, team) {
   fw.y = PITCH_H / 2 - 14;
   const mf = state.players.find((p) => p.team === team && p.role === 'MF');
   mf.x = PITCH_W / 2;
-  mf.y = PITCH_H / 2 + 40;
+  mf.y = PITCH_H / 2 + 56;
   state.ball.x = PITCH_W / 2;
   state.ball.y = PITCH_H / 2;
   state.ball.z = 0;
@@ -301,6 +302,7 @@ function goalScored(state, team) {
   state.phase = 'goal';
   state.phaseT = 0;
   const scorer = state.players.find((p) => p.team === team && p.role === 'FW');
+  state.events.push(`${Math.floor(state.clock)}' GOAL — ${team === 'red' ? 'Crimson' : 'Azure'} #${scorer ? scorer.num : 9}`);
   state.banner = `${team === 'red' ? 'CRIMSON' : 'AZURE'} ${scorer ? '#' + scorer.num : ''} — ${state.score.red} : ${state.score.blue}`;
   state.ball.x = team === 'red' ? PITCH_W + 12 : -12;
   state.ball.y = PITCH_H / 2;

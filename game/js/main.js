@@ -5,6 +5,7 @@ import { drawPitch, drawGoals, PITCH_W, PITCH_H } from './pitch.js';
 import { drawPlayer } from './players.js';
 import { drawBall } from './ball.js';
 import { drawPassTrails } from './passing.js';
+import { drawPressTags } from './pressing.js';
 import { drawStaminaBar } from './stamina.js';
 import { buildCrowd, drawStands, drawCrowd, spawnConfetti, updateConfetti, drawConfetti } from './crowd.js';
 import { drawScoreboard, drawTacticsStrip, drawBanner } from './scoreboard.js';
@@ -42,6 +43,7 @@ window.addEventListener('keydown', (e) => {
     state.time = 0;
     state.score.red = 0;
     state.score.blue = 0;
+    state.events = [];
     return;
   }
   const k = KEYMAP[e.code];
@@ -84,6 +86,7 @@ function render(t) {
   // Players, then the ball above them.
   const ordered = [...state.players].sort((a, b) => a.y - b.y);
   for (const p of ordered) drawPlayer(ctx, p, t);
+  drawPressTags(ctx, state);
   for (const p of state.players) drawStaminaBar(ctx, p, t);
   drawBall(ctx, state.ball, t);
   drawConfetti(ctx, state);
@@ -125,6 +128,7 @@ function applyScene(name) {
     s.stats.passesCompleted = 12;
     s.stats.pressesWon = 4;
     s.stats.shots = 2;
+    s.events = ["12' GOAL — Crimson #9"];
     const foe = s.players.find((p) => p.team === 'blue' && p.role === 'MF');
     foe.x = 640; foe.y = 380; foe.pressing = true;
     const foe2 = s.players.find((p) => p.team === 'blue' && p.role === 'FW');
@@ -155,6 +159,7 @@ function applyScene(name) {
     s.stats.passesCompleted = 19;
     s.stats.pressesWon = 6;
     s.stats.shots = 5;
+    s.events = ["12' GOAL — Crimson #9", "55' GOAL — Azure #9"];
     s.crowdExcite = 0.7;
   } else if (name === 'goal') {
     resetKickoff(s, 'red');
@@ -176,6 +181,7 @@ function applyScene(name) {
     s.stats.passesCompleted = 22;
     s.stats.pressesWon = 7;
     s.stats.shots = 6;
+    s.events = ["12' GOAL — Crimson #9", "55' GOAL — Azure #9", "78' GOAL — Crimson #9"];
     spawnConfetti(s, 1064, 380, 117);
   }
   s.frozen = true;

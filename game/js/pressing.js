@@ -1,5 +1,29 @@
 // Pressing: defenders close down the ball carrier, and a sustained press
 // wins the ball back. Pressing is what makes shaping a move matter.
+import { toScreen, VIEW } from './pitch.js';
+
+// A red PRESS tag above every defender currently closing the carrier down,
+// so the press reads in a still frame.
+export function drawPressTags(ctx, state) {
+  for (const p of state.players) {
+    if (!p.pressing) continue;
+    const [sx, sy] = toScreen(p.x, p.y);
+    ctx.save();
+    ctx.font = 'bold 10px "Segoe UI", system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const label = 'PRESS';
+    const w = ctx.measureText(label).width + 10;
+    ctx.fillStyle = 'rgba(230,57,70,0.95)';
+    ctx.beginPath();
+    ctx.roundRect(sx - w / 2, sy - 30 * VIEW.s - 8, w, 15, 4);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(label, sx, sy - 30 * VIEW.s);
+    ctx.restore();
+  }
+}
+
 export function pressBallCarrier(state, dt) {
   const ball = state.ball;
   if (!ball.owner) return;

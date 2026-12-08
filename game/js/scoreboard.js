@@ -89,7 +89,8 @@ export function drawTacticsStrip(ctx, state) {
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 15px "Segoe UI", system-ui, sans-serif';
   const s = state.stats;
-  const line = `PASSING ${s.passesCompleted}/${s.passesAttempted}   ·   PRESSING ${s.pressesWon} won   ·   SHOOTING ${s.shots}   ·   STAMINA ${teamStamina(state, 'red')}%`;
+  const lastEvent = state.events.length > 0 ? `   ·   ${state.events[state.events.length - 1]}` : '';
+  const line = `PASSING ${s.passesCompleted}/${s.passesAttempted}   ·   PRESSING ${s.pressesWon} won   ·   SHOOTING ${s.shots}   ·   STAMINA ${teamStamina(state, 'red')}%${lastEvent}`;
   ctx.fillText(line, 640, 684);
   ctx.fillStyle = '#9fb4d8';
   ctx.font = '13px "Segoe UI", system-ui, sans-serif';
@@ -105,6 +106,10 @@ export function drawBanner(ctx, state) {
     ctx.textBaseline = 'middle';
     ctx.fillStyle = 'rgba(0,0,0,0.45)';
     ctx.fillRect(0, 250, 1280, 150);
+    // Gold frame around the banner: the crowd erupts.
+    ctx.strokeStyle = '#ffd60a';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(0, 250, 1280, 150);
     ctx.fillStyle = '#ffd60a';
     ctx.font = 'bold 84px "Segoe UI", system-ui, sans-serif';
     ctx.fillText('GOAL!', 640, 305);
