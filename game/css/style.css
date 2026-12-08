@@ -1,0 +1,19 @@
+/* Momentum FC — page chrome. The game itself is drawn on the canvas. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  background: #0b1220;
+  background-image: radial-gradient(ellipse at 50% 30%, #16233d 0%, #0b1220 70%);
+  display: grid;
+  place-items: center;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+canvas#game {
+  display: block;
+  width: min(1280px, 100vw);
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  background: #12351f;
+}
